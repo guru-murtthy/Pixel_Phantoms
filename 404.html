@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Phantom Not Found</title>
+    <style>
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden; 
+            text-align: center;
+        }
+
+      
+        .ghost-container {
+            position: relative;
+            width: 150px;
+            height: 200px;
+            margin-bottom: 30px;
+            margin-top: 50px; /* Add space for scrolling content */
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* --- THE GHOST BODY --- */
+        .ghost {
+            background: #fcfcfc;
+            width: 100%;
+            height: 100%;
+            border-radius: 75px 75px 0 0;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- GHOST FACE --- */
+        .face {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .eye {
+            width: 18px;
+            height: 18px;
+            background: #1a1a2e;
+            border-radius: 50%;
+        }
+
+        .mouth {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 15px;
+            background: #1a1a2e;
+            border-radius: 50%;
+        }
+
+        /* --- GHOST TAIL (WAVY BOTTOM) --- */
+        .ghost-tail {
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: radial-gradient(circle, #fcfcfc 10px, transparent 11px);
+            background-size: 30px 30px; 
+            /* This creates the bumpy "sheet" look at the bottom */
+        }
+
+        /* --- SHADOW UNDER GHOST --- */
+        .shadow {
+            width: 100px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            margin-top: 20px;
+            animation: shadow-scale 3s ease-in-out infinite;
+        }
+
+        /* --- TEXT CONTENT --- */
+        h1 {
+            font-size: 4rem;
+            margin: 0;
+            color: #8a2be2; /* Spooky Purple */
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin: 10px 0 20px 0;
+        }
+
+        /* --- HOME BUTTON --- */
+        .home-btn {
+            padding: 12px 25px;
+            background-color: #8a2be2;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid #8a2be2;
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        .home-btn:hover {
+            background-color: transparent;
+            color: #8a2be2;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+
+        /* --- AI CHAT INTERFACE --- */
+        .seance-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #8a2be2;
+            border-radius: 10px;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            margin-bottom: 50px;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .seance-title {
+            color: #a855f7;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #a855f7;
+            padding-bottom: 10px;
+        }
+
+        #chat-history {
+            min-height: 100px;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .msg-user {
+            color: #00ffcc;
+            margin-bottom: 5px;
+        }
+
+        .msg-ghost {
+            color: #fcfcfc;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background: #0f0f1a;
+            color: white;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #8a2be2;
+        }
+
+        .summon-btn {
+            padding: 10px 15px;
+            background-color: #4c1d95;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: inherit;
+        }
+
+        .summon-btn:hover {
+            background-color: #6d28d9;
+        }
+        
+        .summon-btn:disabled {
+            background-color: #333;
+            cursor: not-allowed;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes shadow-scale {
+            0% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(0.8); opacity: 0.1; }
+            100% { transform: scale(1); opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ghost-container">
+        <div class="ghost">
+            <div class="face">
+                <div class="eye"></div>
+                <div class="eye"></div>
+                <div class="mouth"></div>
+            </div>
+            <div class="ghost-tail"></div>
+        </div>
+    </div>
+    
+    <div class="shadow"></div>
+
+    <h1>404</h1>
+    <p>Ooooo! This page has vanished into the void.</p>
+    
+    <a href="index.html" class="home-btn">Return to Safety</a>
+
+    <!-- NEW AI SECTION -->
+    <div class="seance-box">
+        <div class="seance-title">🔮 Séance with the System</div>
+        <div id="chat-history">
+            <div class="msg-ghost">Pixel: "I am Pixel, the ghost of this 404 page. Ask me anything while you're lost!"</div>
+        </div>
+        <div class="input-group">
+            <input type="text" id="user-input" placeholder="Why are you here?" onkeypress="handleKeyPress(event)">
+            <button class="summon-btn" onclick="chatWithGhost()" id="send-btn">✨ Ask Pixel ✨</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+
+        // ---------------------------------------------------------
+        //  GEMINI API SETUP
+        // ---------------------------------------------------------
+        const apiKey = ""; // System provides the key
+        const genAI = new GoogleGenerativeAI(apiKey);
+        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-preview-09-2025" });
+
+        // ---------------------------------------------------------
+        //  STATE & UTILS
+        // ---------------------------------------------------------
+        const chatHistory = document.getElementById('chat-history');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        const systemInstruction = `
+            You are Pixel, a friendly, slightly mischievous digital ghost living in the 404 error page of the Pixel Phantoms website.
+            Your goal is to entertain users who are lost.
+            Traits:
+            - You make computer/coding puns.
+            - You are helpful but speak in a "spooky" digital way.
+            - Keep responses short (under 40 words).
+            - Use emojis like 👻, 🕸️, 🔦, 🔮, 👾.
+            - If they ask for help, gently guide them to click the "Return to Safety" button.
+        `;
+
+        // ---------------------------------------------------------
+        //  CORE FUNCTIONS
+        // ---------------------------------------------------------
+        
+        window.handleKeyPress = (event) => {
+            if (event.key === 'Enter') {
+                window.chatWithGhost();
+            }
+        };
+
+        window.chatWithGhost = async () => {
+            const query = userInput.value.trim();
+            if (!query) return;
+
+            // UI Updates
+            appendMessage("You", query, "msg-user");
+            userInput.value = "";
+            userInput.disabled = true;
+            sendBtn.disabled = true;
+            sendBtn.textContent = "Summoning...";
+
+            try {
+                // Call Gemini with retries
+                const responseText = await generateWithRetry(query);
+                appendMessage("Pixel", responseText, "msg-ghost");
+            } catch (error) {
+                console.error(error);
+                appendMessage("Pixel", "My connection to the spirit realm (API) is weak... Try again later! 🕸️", "msg-ghost");
+            } finally {
+                userInput.disabled = false;
+                sendBtn.disabled = false;
+                sendBtn.textContent = "✨ Ask Pixel ✨";
+                userInput.focus();
+            }
+        };
+
+        // Helper to append messages to the chat window
+        function appendMessage(sender, text, className) {
+            const div = document.createElement('div');
+            div.className = className;
+            div.innerHTML = `<strong>${sender}:</strong> ${text}`;
+            chatHistory.appendChild(div);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        // API Call with Exponential Backoff
+        async function generateWithRetry(userPrompt, retries = 3) {
+            const delays = [1000, 2000, 4000];
+            
+            for (let i = 0; i <= retries; i++) {
+                try {
+                    const result = await model.generateContent({
+                        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                        systemInstruction: { parts: [{ text: systemInstruction }] }
+                    });
+                    return result.response.text();
+                } catch (error) {
+                    if (i === retries) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delays[i]));
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
